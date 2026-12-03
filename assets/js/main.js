@@ -5,26 +5,39 @@
   // Theme Toggle (Light / Dark Mode)
   const THEME_KEY = 'tcc-theme';
   const root = document.documentElement;
-  const themeToggles = document.querySelectorAll('[data-theme-toggle]');
+
+  function getSavedTheme() {
+    try {
+      return localStorage.getItem(THEME_KEY);
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function saveTheme(theme) {
+    try {
+      localStorage.setItem(THEME_KEY, theme);
+    } catch (e) {}
+  }
 
   function applyTheme(theme) {
     root.setAttribute('data-theme', theme);
-    themeToggles.forEach((btn) => {
+    document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
       btn.setAttribute('aria-pressed', String(theme === 'dark'));
       btn.setAttribute('aria-label', theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
     });
   }
 
-  const savedTheme = localStorage.getItem(THEME_KEY);
+  const savedTheme = getSavedTheme();
   const initialTheme = savedTheme || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
   applyTheme(initialTheme);
 
-  themeToggles.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const nextTheme = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-      localStorage.setItem(THEME_KEY, nextTheme);
-      applyTheme(nextTheme);
-    });
+  document.addEventListener('click', (e) => {
+    const toggleBtn = e.target.closest('[data-theme-toggle]');
+    if (!toggleBtn) return;
+    const nextTheme = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    saveTheme(nextTheme);
+    applyTheme(nextTheme);
   });
 
   const navToggle = document.querySelector('[data-nav-toggle]');
