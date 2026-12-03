@@ -2,43 +2,45 @@
  * Treak Community Centre — Main Navigation, Theme Toggle & Form Script
  */
 (function () {
-  // Theme Toggle (Light / Dark Mode)
+  // Theme Toggle (Light / Dark Mode — matching Demo1)
   const THEME_KEY = 'tcc-theme';
   const root = document.documentElement;
+  const themeBtn = document.querySelector('.theme-toggle');
 
-  function getSavedTheme() {
-    try {
-      return localStorage.getItem(THEME_KEY);
-    } catch (e) {
-      return null;
+  function applyTheme(theme) {
+    if (theme === 'dark') {
+      root.setAttribute('data-theme', 'dark');
+      if (themeBtn) {
+        themeBtn.setAttribute('aria-pressed', 'true');
+        themeBtn.setAttribute('aria-label', 'Switch to light mode');
+      }
+    } else {
+      root.removeAttribute('data-theme');
+      if (themeBtn) {
+        themeBtn.setAttribute('aria-pressed', 'false');
+        themeBtn.setAttribute('aria-label', 'Toggle dark mode');
+      }
     }
   }
 
-  function saveTheme(theme) {
-    try {
-      localStorage.setItem(THEME_KEY, theme);
-    } catch (e) {}
-  }
+  let savedTheme = null;
+  try {
+    savedTheme = localStorage.getItem(THEME_KEY);
+  } catch (e) {}
 
-  function applyTheme(theme) {
-    root.setAttribute('data-theme', theme);
-    document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
-      btn.setAttribute('aria-pressed', String(theme === 'dark'));
-      btn.setAttribute('aria-label', theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+  const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  applyTheme(savedTheme || (prefersDark ? 'dark' : 'light'));
+
+  if (themeBtn) {
+    themeBtn.addEventListener('click', () => {
+      const isDark = root.getAttribute('data-theme') === 'dark';
+      const next = isDark ? 'light' : 'dark';
+      applyTheme(next);
+      try {
+        localStorage.setItem(THEME_KEY, next);
+      } catch (e) {}
     });
   }
-
-  const savedTheme = getSavedTheme();
-  const initialTheme = savedTheme || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-  applyTheme(initialTheme);
-
-  document.addEventListener('click', (e) => {
-    const toggleBtn = e.target.closest('[data-theme-toggle]');
-    if (!toggleBtn) return;
-    const nextTheme = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-    saveTheme(nextTheme);
-    applyTheme(nextTheme);
-  });
 
   const navToggle = document.querySelector('[data-nav-toggle]');
   const siteNav = document.querySelector('[data-site-nav]');
