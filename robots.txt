@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://treakcommunitycentre.org/sitemap.xml
