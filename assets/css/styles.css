@@ -52,8 +52,8 @@
 
 /* Dark Mode Palette — High-Contrast Emerald & Warm Charcoal (matching Demo1) */
 [data-theme="dark"] {
-  --color-primary: #10b981;
-  --color-primary-dark: #059669;
+  --color-primary: #2D6A4F;
+  --color-primary-dark: #1B4332;
   --color-primary-light: #34d399;
   --color-primary-tint: #1f332d;
 
@@ -495,7 +495,7 @@ li + li {
 }
 
 .nav-cta {
-  margin-left: 0.65rem;
+  margin-left: 0;
   padding: 0.62rem 1.3rem;
   font-size: 0.9rem;
 }
@@ -592,6 +592,12 @@ li + li {
   background-color: var(--color-primary);
   color: #FAF9F6;
   padding-block: 2.5rem;
+}
+
+[data-theme="dark"] .philosophy-strip {
+  background-color: #162620;
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
 }
 
 .philosophy-grid {
@@ -1039,6 +1045,10 @@ textarea.form-control {
   padding-top: 4rem;
   padding-bottom: 2rem;
   border-top: 4px solid var(--color-accent);
+}
+
+[data-theme="dark"] .site-footer {
+  background-color: #0a100e;
 }
 
 .footer-grid {
