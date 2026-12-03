@@ -1,7 +1,32 @@
 /**
- * Treak Community Centre — Main Navigation & Accessibility Script
+ * Treak Community Centre — Main Navigation, Theme Toggle & Form Script
  */
 (function () {
+  // Theme Toggle (Light / Dark Mode)
+  const THEME_KEY = 'tcc-theme';
+  const root = document.documentElement;
+  const themeToggles = document.querySelectorAll('[data-theme-toggle]');
+
+  function applyTheme(theme) {
+    root.setAttribute('data-theme', theme);
+    themeToggles.forEach((btn) => {
+      btn.setAttribute('aria-pressed', String(theme === 'dark'));
+      btn.setAttribute('aria-label', theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+    });
+  }
+
+  const savedTheme = localStorage.getItem(THEME_KEY);
+  const initialTheme = savedTheme || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  applyTheme(initialTheme);
+
+  themeToggles.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const nextTheme = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      localStorage.setItem(THEME_KEY, nextTheme);
+      applyTheme(nextTheme);
+    });
+  });
+
   const navToggle = document.querySelector('[data-nav-toggle]');
   const siteNav = document.querySelector('[data-site-nav]');
   const dropdownItems = document.querySelectorAll('[data-dropdown]');

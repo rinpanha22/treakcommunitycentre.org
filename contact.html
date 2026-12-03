@@ -13,6 +13,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/styles.css">
+  <script>
+    (function(){var t=localStorage.getItem('tcc-theme');if(!t&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark');})();
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -62,6 +65,10 @@
           <li class="nav-item"><a class="nav-link is-active" href="contact.html">Contact</a></li>
         </ul>
         <a class="btn btn--accent nav-cta" href="donate.html">Donate</a>
+        <button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" data-theme-toggle>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        </button>
       </nav>
     </div>
   </header>
@@ -135,6 +142,38 @@
     </section>
 
     <section class="section section--sand">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Find Us</span>
+          <h2>Location &amp; Directions</h2>
+          <p class="lead">Located in Treak Village, 4km south of Siem Reap town centre—an easy 10–15 minute ride by tuk-tuk, taxi, or bicycle.</p>
+        </div>
+
+        <div class="map-frame">
+          <iframe
+            title="Google Map showing Treak Community Centre in Treak Village, Siem Reap"
+            src="https://maps.google.com/maps?q=13.3332667,103.8402032&amp;z=17&amp;output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen>
+          </iframe>
+          <div class="map-actions">
+            <span class="map-actions__meta"><strong>Treak Community Centre</strong> · Treak Village, Siem Reap, Cambodia</span>
+            <div class="hero__actions">
+              <a class="btn btn--accent" href="https://www.google.com/maps/dir/?api=1&amp;destination=13.3332667,103.8402032" target="_blank" rel="noopener noreferrer">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+                Get Directions
+              </a>
+              <a class="btn btn--outline" href="https://www.google.com/maps/place/Treak+community+centre/@13.3332915,103.8404628,19.85z/data=!4m6!3m5!1s0x311019e8a1120a49:0x16b93c826025c9d2!8m2!3d13.3332667!4d103.8402032!16s%2Fg%2F11hbvvh_nw?entry=ttu&amp;g_ep=EgoyMDI2MTEzMC4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer">
+                Open in Google Maps
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
       <div class="container">
         <div class="section-header">
           <span class="eyebrow">Send a Message</span>
