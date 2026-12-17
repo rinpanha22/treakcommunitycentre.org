@@ -298,9 +298,20 @@ li + li {
   position: sticky;
   top: 0;
   z-index: 100;
-  background-color: var(--color-header-bg);
-  backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--color-border);
+}
+
+/* The background and blur sit on this layer, not on .site-header itself.
+   A blur on the header would trap the fixed mobile menu inside the header
+   and the menu would open as a thin strip. */
+.site-header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: var(--color-header-bg);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
 }
 
 .header-inner {
@@ -399,6 +410,37 @@ li + li {
 
 [data-theme="dark"] .theme-toggle .icon-sun {
   display: block;
+}
+
+/* Theme button inside the mobile menu: hidden except on small phones */
+.nav-item--theme {
+  display: none;
+}
+
+.theme-toggle--menu {
+  width: 100%;
+  height: auto;
+  justify-content: flex-start;
+  gap: 0.65rem;
+  padding: 0.8rem 0.9rem;
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-heading);
+}
+
+.theme-toggle--menu:hover {
+  transform: none;
+}
+
+.theme-toggle__label--to-light,
+[data-theme="dark"] .theme-toggle__label--to-dark {
+  display: none;
+}
+
+[data-theme="dark"] .theme-toggle__label--to-light {
+  display: inline;
 }
 
 .site-nav {
@@ -655,6 +697,13 @@ li + li {
   gap: 1.75rem;
 }
 
+/* Let grid columns shrink on narrow phones instead of pushing the page wider */
+.grid-2 > *,
+.grid-3 > *,
+.split-feature > * {
+  min-width: 0;
+}
+
 .card {
   background-color: var(--color-surface);
   border: 1px solid var(--color-border);
@@ -686,6 +735,21 @@ li + li {
 
 .card:hover .card__media img {
   transform: scale(1.03);
+}
+
+/* Shown on Our Team until each person's photo is added */
+.card__media--placeholder {
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, var(--color-primary-tint), var(--color-bg-sand));
+}
+
+.card__initials {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 3.25rem;
+  letter-spacing: 0.02em;
+  color: var(--color-primary-light);
 }
 
 .card__body {
@@ -727,7 +791,8 @@ li + li {
   font-size: 0.92rem;
   color: var(--color-eyebrow);
   text-decoration: none;
-  margin-top: 0.5rem;
+  margin-top: 0.25rem;
+  min-height: 44px;
 }
 
 .card__link:hover {
@@ -1195,12 +1260,15 @@ textarea.form-control {
     padding: 1.5rem 1.25rem 2.5rem;
     overflow-y: auto;
     transform: translateX(100%);
-    transition: transform var(--transition);
+    visibility: hidden;
+    transition: transform var(--transition), visibility 0s linear 0.22s;
     z-index: 99;
   }
 
   .site-nav.is-open {
     transform: translateX(0);
+    visibility: visible;
+    transition: transform var(--transition);
   }
 
   .nav-list {
@@ -1237,5 +1305,61 @@ textarea.form-control {
     margin-left: 0;
     padding: 0.52rem 1.05rem;
     font-size: 0.85rem;
+  }
+}
+
+/* Small phones: fit logo, name, Donate and menu button on one row.
+   The dark mode button moves into the menu. */
+@media (max-width: 480px) {
+  .header-inner {
+    gap: 0.75rem;
+  }
+
+  .brand {
+    flex-shrink: 1;
+    min-width: 0;
+    gap: 0.6rem;
+  }
+
+  .brand__mark {
+    width: 38px;
+    height: 38px;
+  }
+
+  .brand__name {
+    font-size: 0.98rem;
+  }
+
+  .brand__tagline {
+    display: none;
+  }
+
+  .header-actions {
+    gap: 8px;
+  }
+
+  .header-actions > .theme-toggle {
+    display: none;
+  }
+
+  .nav-item--theme {
+    display: block;
+    margin-top: 0.75rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--color-border);
+  }
+}
+
+@media (max-width: 360px) {
+  .container {
+    padding-inline: 1rem;
+  }
+
+  .brand__name {
+    font-size: 0.92rem;
+  }
+
+  .nav-cta {
+    padding: 0.5rem 0.85rem;
   }
 }
