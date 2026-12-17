@@ -10,6 +10,10 @@
 - Photos: every photo has a `.jpg` and a `.webp` of the **same picture**. When a
   photo changes, regenerate both (WebP quality ~75, JPG ~78, max ~1200px wide)
   and update its `alt` text to describe the new picture.
+- The CSS and JS links end in `?v=YYYYMMDD` on all 8 pages. **Whenever
+  `styles.css` or `main.js` changes, update that number on every page**, or
+  browsers keep the old saved files and the page looks broken (this happened
+  in December 2026: "Dark Light modemode" in the menu, unstyled initials).
 - The owner wants explanations in simple English.
 
 ## Rules
