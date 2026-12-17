@@ -5,13 +5,18 @@
   (`assets/css/styles.css`), one script (`assets/js/main.js`).
 - The header and footer are copied into all 8 pages: change them in every file.
 - Hosted on GitHub Pages (`CNAME` = treakcommunitycentre.org). Whatever is on
-  `main` goes live. This folder starts with a dot, so Pages does not publish it.
+  `main` goes live (see the publishing rule below). This folder starts with a
+  dot, so Pages does not publish it.
 - Photos: every photo has a `.jpg` and a `.webp` of the **same picture**. When a
   photo changes, regenerate both (WebP quality ~75, JPG ~78, max ~1200px wide)
   and update its `alt` text to describe the new picture.
 - The owner wants explanations in simple English.
 
 ## Rules
+- **Publishing:** never merge into `main` (that puts changes live) until the
+  owner says "publish". When they say "publish": open a pull request from the
+  working branch into `main`, then merge it. Until then, only commit and push
+  to the working branch.
 - **Keep Web3Forms working.** Forms on `contact.html` and `join-our-team.html`
   post to `https://api.web3forms.com/submit` and are sent by `main.js`. Do not
   change the `access_key`, the `botcheck` field, the `data-web3form` attribute,
