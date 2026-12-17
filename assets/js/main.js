@@ -2,25 +2,23 @@
  * Treak Community Centre — Main Navigation, Theme Toggle & Form Script
  */
 (function () {
-  // Theme Toggle (Light / Dark Mode — matching Demo1)
+  // Theme Toggle (Light / Dark Mode)
   const THEME_KEY = 'tcc-theme';
   const root = document.documentElement;
-  const themeBtn = document.querySelector('.theme-toggle');
+  // There are two theme buttons: one in the header, one inside the mobile menu
+  const themeBtns = document.querySelectorAll('.theme-toggle');
 
   function applyTheme(theme) {
-    if (theme === 'dark') {
+    const isDark = theme === 'dark';
+    if (isDark) {
       root.setAttribute('data-theme', 'dark');
-      if (themeBtn) {
-        themeBtn.setAttribute('aria-pressed', 'true');
-        themeBtn.setAttribute('aria-label', 'Switch to light mode');
-      }
     } else {
       root.removeAttribute('data-theme');
-      if (themeBtn) {
-        themeBtn.setAttribute('aria-pressed', 'false');
-        themeBtn.setAttribute('aria-label', 'Toggle dark mode');
-      }
     }
+    themeBtns.forEach((btn) => {
+      btn.setAttribute('aria-pressed', String(isDark));
+      btn.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Toggle dark mode');
+    });
   }
 
   let savedTheme = null;
@@ -31,8 +29,8 @@
   const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
   applyTheme(savedTheme || (prefersDark ? 'dark' : 'light'));
 
-  if (themeBtn) {
-    themeBtn.addEventListener('click', () => {
+  themeBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
       const isDark = root.getAttribute('data-theme') === 'dark';
       const next = isDark ? 'light' : 'dark';
       applyTheme(next);
@@ -40,7 +38,7 @@
         localStorage.setItem(THEME_KEY, next);
       } catch (e) {}
     });
-  }
+  });
 
   const navToggle = document.querySelector('[data-nav-toggle]');
   const siteNav = document.querySelector('[data-site-nav]');

@@ -1,0 +1,56 @@
+# Treak Community Centre website — notes for Claude
+
+## How the site works
+- Plain HTML/CSS/JS, no build step. 8 pages in the repo root, one stylesheet
+  (`assets/css/styles.css`), one script (`assets/js/main.js`).
+- The header and footer are copied into all 8 pages: change them in every file.
+- Hosted on GitHub Pages (`CNAME` = treakcommunitycentre.org). Whatever is on
+  `main` goes live. This folder starts with a dot, so Pages does not publish it.
+- Photos: every photo has a `.jpg` and a `.webp` of the **same picture**. When a
+  photo changes, regenerate both (WebP quality ~75, JPG ~78, max ~1200px wide)
+  and update its `alt` text to describe the new picture.
+- The owner wants explanations in simple English.
+
+## Rules
+- **Keep Web3Forms working.** Forms on `contact.html` and `join-our-team.html`
+  post to `https://api.web3forms.com/submit` and are sent by `main.js`. Do not
+  change the `access_key`, the `botcheck` field, the `data-web3form` attribute,
+  or the submit handler's behaviour.
+- After any layout change, test at 320/360/390/430/768/1280px: no sideways
+  scrolling, menu opens full height, dark mode works from both buttons.
+
+## Done (December 2026, steps 1–3)
+- Mobile menu fixed (blur moved to `.site-header::before`), header fits phones,
+  dark-mode button moves into the menu under 480px.
+- Our Team: initials placeholders where staff photos are missing
+  (look for `PHOTO NEEDED` comments in `our-team.html`).
+- New photos re-compressed; JPG copies now match the WebP; alt text fixed.
+- Favicon (temporary "T" icon), full share-image URLs, bigger tap targets,
+  unused garden photos removed.
+
+## Next: steps 4–7 (waiting on the owner)
+4. **Correct content** once the owner confirms the facts. Search for `CHECK:`
+   comments. Known issues:
+   - Student numbers (~470 weekly, ~100 nursery) and village figures.
+   - Nursery ages: "4–7" on most pages vs "4–6" on donate.html.
+   - Teacher salary: $190 (English table) vs $200 (Nursery table) on donate.html.
+   - join-our-team.html says donations cover "rent", but the site was bought in 2014.
+   - Volunteer fees, $50 bike deposit, all sponsorship amounts.
+   - Donation links: JustGiving goes to a personal page ("ian-walker-334");
+     GoFundMe; bank transfer PDF is a 400 KB scan (replace with a clean, text PDF).
+   - Application form PDF still lists "IT classes" and "Gardening" (removed).
+   - Que Rico link on about.html (old http address, probably dead).
+   - Covid wording on volunteer-opportunities.html; construction "still to do" list.
+   - Emails are mixed (info@treakcommunitycentre.org, salin@/sary@/info@concertcambodia.org).
+     The form error message in main.js points to salin@concertcambodia.org.
+   - Check which social accounts are still active.
+   - Replace the temporary favicon and the hard-to-read header emblem once
+     the owner sends the original logo.
+5. **Small Web3Forms improvements**: give the volunteer form its own `subject`
+   so it can be told apart from contact messages; make the fallback email
+   consistent. Keep the key.
+6. **Add new photos** from the owner (team photos for Salin, Nirann,
+   Sary & Sophea; plus programme photos). Only photos of children the owner
+   has permission to use.
+7. **Later, optional**: 404 page, news/updates section, canonical tags,
+   one shared header/footer instead of 8 copies.
