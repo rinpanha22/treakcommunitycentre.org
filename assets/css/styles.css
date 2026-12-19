@@ -1363,3 +1363,44 @@ textarea.form-control {
     padding: 0.5rem 0.85rem;
   }
 }
+
+/* Phones: photos run edge to edge (full screen width) */
+@media (max-width: 640px) {
+  .framed-photo,
+  .hero__media,
+  .card {
+    margin-inline: -1.25rem;
+    border-radius: 0;
+    border-inline: 0;
+  }
+
+  .framed-photo {
+    padding: 0;
+  }
+
+  .framed-photo img,
+  .hero__frame img {
+    border-radius: 0;
+  }
+
+  .framed-photo figcaption {
+    padding: 0.75rem 1.25rem 0.85rem;
+  }
+
+  .hero__frame {
+    border: 0;
+    border-radius: 0;
+  }
+}
+
+@media (max-width: 360px) {
+  .framed-photo,
+  .hero__media,
+  .card {
+    margin-inline: -1rem;
+  }
+
+  .framed-photo figcaption {
+    padding-inline: 1rem;
+  }
+}
