@@ -697,6 +697,25 @@ li + li {
   gap: 1.75rem;
 }
 
+/* Teacher cards: 4 across, 2 on tablets, 1 on phones */
+.grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+@media (max-width: 960px) {
+  .grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .grid-4 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 /* Let grid columns shrink on narrow phones instead of pushing the page wider */
 .grid-2 > *,
 .grid-3 > *,
