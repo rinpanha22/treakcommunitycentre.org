@@ -48,12 +48,11 @@
 4. **Correct content** once the owner confirms the facts. Search for `CHECK:`
    comments. Known issues:
    - Student numbers (~470 weekly, ~100 nursery) and village figures.
-   - Nursery ages: "4–7" on most pages vs "4–6" on donate.html.
    - Teacher salary: $190 (English table) vs $200 (Nursery table) on donate.html.
    - join-our-team.html says donations cover "rent", but the site was bought in 2014.
    - Volunteer fees, $50 bike deposit, all sponsorship amounts.
-   - Donation links: JustGiving (ian-walker-334) is kept at the owner's
-     request, though on 24 Dec 2026 it said donations cannot be made to it;
+   - Donation links: JustGiving (ian-walker-334) is hidden in an HTML comment
+     on donate.html; on 24 Dec 2026 it said donations cannot be made to it;
      GoFundMe; bank details by email and by the old scan. The old
      scan (assets/docs/treak-bank-transfer-details.pdf) is linked again at the
      owner's request, though the owner said it is out of date. Waiting for confirmed details from ConCERT.
