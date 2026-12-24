@@ -59,7 +59,7 @@
 
     // Count clicks on the donation links
     document.addEventListener('click', (e) => {
-      const link = e.target.closest('a[href*="justgiving.com"], a[href*="gofundme.com"], a[href*="Bank%20transfer"]');
+      const link = e.target.closest('a[href*="justgiving.com"], a[href*="gofundme.com"], a[href*="Bank%20transfer"], a[href*="bank-transfer"]');
       if (link) track('donate_click', { link_url: link.href });
     });
   }
