@@ -53,9 +53,9 @@
    - Volunteer fees, $50 bike deposit, all sponsorship amounts.
    - Donation links: JustGiving (ian-walker-334) is hidden in an HTML comment
      on donate.html; on 24 Dec 2026 it said donations cannot be made to it;
-     GoFundMe; bank details by email and by the old scan. The old
-     scan (assets/docs/treak-bank-transfer-details.pdf) is linked again at the
-     owner's request, though the owner said it is out of date. Waiting for confirmed details from ConCERT.
+     GoFundMe; bank details are by email only. The old scan stays at
+     assets/docs/treak-bank-transfer-details.pdf, unlinked, for Michael; it is
+     out of date. Waiting for confirmed details from ConCERT.
    - Que Rico link on about.html (old http address, probably dead).
    - Covid wording on volunteer-opportunities.html; construction "still to do" list.
    - Emails are mixed (info@treakcommunitycentre.org, salin@/sary@/info@concertcambodia.org).
