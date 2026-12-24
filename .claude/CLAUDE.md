@@ -1,16 +1,16 @@
 # Treak Community Centre website — notes for Claude
 
 ## How the site works
-- Plain HTML/CSS/JS, no build step. 8 pages in the repo root, one stylesheet
+- Plain HTML/CSS/JS, no build step. 9 pages in the repo root, one stylesheet
   (`assets/css/styles.css`), one script (`assets/js/main.js`).
-- The header and footer are copied into all 8 pages: change them in every file.
+- The header and footer are copied into all 9 pages: change them in every file.
 - Hosted on GitHub Pages (`CNAME` = treakcommunitycentre.org). Whatever is on
   `main` goes live (see the publishing rule below). This folder starts with a
   dot, so Pages does not publish it.
 - Photos: every photo has a `.jpg` and a `.webp` of the **same picture**. When a
   photo changes, regenerate both (WebP quality ~75, JPG ~78, max ~1200px wide)
   and update its `alt` text to describe the new picture.
-- The CSS and JS links end in `?v=YYYYMMDD` on all 8 pages. **Whenever
+- The CSS and JS links end in `?v=YYYYMMDD` on all 9 pages. **Whenever
   `styles.css` or `main.js` changes, update that number on every page**, or
   browsers keep the old saved files and the page looks broken (this happened
   in December 2026: "Dark Light modemode" in the menu, unstyled initials).
