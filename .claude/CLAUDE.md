@@ -52,9 +52,11 @@
    - Teacher salary: $190 (English table) vs $200 (Nursery table) on donate.html.
    - join-our-team.html says donations cover "rent", but the site was bought in 2014.
    - Volunteer fees, $50 bike deposit, all sponsorship amounts.
-   - Donation links: JustGiving goes to a personal page ("ian-walker-334");
-     GoFundMe; bank transfer PDF is a 400 KB scan (replace with a clean, text PDF).
-   - Application form PDF still lists "IT classes" and "Gardening" (removed).
+   - Donation links: JustGiving was removed (inactive; old page
+     justgiving.com/crowdfunding/ian-walker-334, add back only if Michael or
+     Salin reopen it); GoFundMe; bank details are by email for now. The old
+     scan stays at assets/docs/treak-bank-transfer-details.pdf, unlinked, at the
+     owner's request; it is out of date. Waiting for confirmed details from ConCERT.
    - Que Rico link on about.html (old http address, probably dead).
    - Covid wording on volunteer-opportunities.html; construction "still to do" list.
    - Emails are mixed (info@treakcommunitycentre.org, salin@/sary@/info@concertcambodia.org).
