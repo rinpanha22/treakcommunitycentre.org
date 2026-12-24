@@ -17,6 +17,12 @@
 - Our Team, teacher cards: teachers come first, assistants after them.
 - The owner wants explanations in simple English.
 
+## Analytics and privacy
+- Cloudflare Web Analytics is on every page. Google Analytics is set up in
+  `main.js` (`GA_ID`) and loads only after the visitor accepts.
+- `privacy.html` describes what the site collects: update it when that changes.
+  It has the same header and footer as the other pages.
+
 ## Rules
 - **Publishing:** never merge into `main` (that puts changes live) until the
   owner says "publish". When they say "publish": open a pull request from the
