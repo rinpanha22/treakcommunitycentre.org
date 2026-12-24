@@ -52,9 +52,9 @@
    - Teacher salary: $190 (English table) vs $200 (Nursery table) on donate.html.
    - join-our-team.html says donations cover "rent", but the site was bought in 2014.
    - Volunteer fees, $50 bike deposit, all sponsorship amounts.
-   - Donation links: JustGiving was removed (inactive; old page
-     justgiving.com/crowdfunding/ian-walker-334, add back only if Michael or
-     Salin reopen it); GoFundMe; bank details are by email for now. The old
+   - Donation links: JustGiving (ian-walker-334) is kept at the owner's
+     request, though on 24 Dec 2026 it said donations cannot be made to it;
+     GoFundMe; bank details are by email for now. The old
      scan stays at assets/docs/treak-bank-transfer-details.pdf, unlinked, at the
      owner's request; it is out of date. Waiting for confirmed details from ConCERT.
    - Que Rico link on about.html (old http address, probably dead).
