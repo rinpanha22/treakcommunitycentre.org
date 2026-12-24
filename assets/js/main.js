@@ -4,7 +4,7 @@
 (function () {
   // Google Analytics: paste the Measurement ID here (looks like 'G-XXXXXXXXXX').
   // While it is empty, nothing is loaded and no banner is shown.
-  const GA_ID = '';
+  const GA_ID = 'G-GJSXPE2QRM';
   const CONSENT_KEY = 'tcc-analytics';
   let analyticsOn = false;
 
