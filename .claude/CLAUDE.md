@@ -1,21 +1,27 @@
 # Treak Community Centre website — notes for Claude
 
 ## How the site works
-- Plain HTML/CSS/JS, no build step. 8 pages in the repo root, one stylesheet
+- Plain HTML/CSS/JS, no build step. 9 pages in the repo root, one stylesheet
   (`assets/css/styles.css`), one script (`assets/js/main.js`).
-- The header and footer are copied into all 8 pages: change them in every file.
+- The header and footer are copied into all 9 pages: change them in every file.
 - Hosted on GitHub Pages (`CNAME` = treakcommunitycentre.org). Whatever is on
   `main` goes live (see the publishing rule below). This folder starts with a
   dot, so Pages does not publish it.
 - Photos: every photo has a `.jpg` and a `.webp` of the **same picture**. When a
   photo changes, regenerate both (WebP quality ~75, JPG ~78, max ~1200px wide)
   and update its `alt` text to describe the new picture.
-- The CSS and JS links end in `?v=YYYYMMDD` on all 8 pages. **Whenever
+- The CSS and JS links end in `?v=YYYYMMDD` on all 9 pages. **Whenever
   `styles.css` or `main.js` changes, update that number on every page**, or
   browsers keep the old saved files and the page looks broken (this happened
   in December 2026: "Dark Light modemode" in the menu, unstyled initials).
 - Our Team, teacher cards: teachers come first, assistants after them.
 - The owner wants explanations in simple English.
+
+## Analytics and privacy
+- Cloudflare Web Analytics is on every page. Google Analytics is set up in
+  `main.js` (`GA_ID`) and loads only after the visitor accepts.
+- `privacy.html` describes what the site collects: update it when that changes.
+  It has the same header and footer as the other pages.
 
 ## Rules
 - **Publishing:** never merge into `main` (that puts changes live) until the

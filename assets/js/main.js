@@ -2,6 +2,68 @@
  * Treak Community Centre — Main Navigation, Theme Toggle & Form Script
  */
 (function () {
+  // Google Analytics: paste the Measurement ID here (looks like 'G-XXXXXXXXXX').
+  // While it is empty, nothing is loaded and no banner is shown.
+  const GA_ID = 'G-GJSXPE2QRM';
+  const CONSENT_KEY = 'tcc-analytics';
+  let analyticsOn = false;
+
+  function loadAnalytics() {
+    analyticsOn = true;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag('js', new Date());
+    window.gtag('config', GA_ID);
+    const tag = document.createElement('script');
+    tag.async = true;
+    tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+    document.head.appendChild(tag);
+  }
+
+  function track(name, details) {
+    if (analyticsOn) window.gtag('event', name, details);
+  }
+
+  function showConsentBanner() {
+    if (document.querySelector('.consent')) return;
+    const box = document.createElement('div');
+    box.className = 'consent';
+    box.setAttribute('role', 'region');
+    box.setAttribute('aria-label', 'Cookie choice');
+    box.innerHTML = '<p>May we use Google Analytics cookies to see how our website is used? <a href="privacy.html">Privacy page</a></p>' +
+      '<div class="consent__buttons"><button type="button" class="btn btn--primary" data-choice="yes">Accept</button>' +
+      '<button type="button" class="btn btn--outline" data-choice="no">No thanks</button></div>';
+    box.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-choice]');
+      if (!btn) return;
+      const choice = btn.getAttribute('data-choice');
+      try { localStorage.setItem(CONSENT_KEY, choice); } catch (err) {}
+      box.remove();
+      if (choice === 'yes' && !analyticsOn) loadAnalytics();
+      // Turning it off again takes effect on a fresh page load
+      if (choice === 'no' && analyticsOn) window.location.reload();
+    });
+    document.body.appendChild(box);
+  }
+
+  if (GA_ID) {
+    let choice = null;
+    try { choice = localStorage.getItem(CONSENT_KEY); } catch (e) {}
+    if (choice === 'yes') loadAnalytics();
+    else if (choice !== 'no') showConsentBanner();
+
+    document.querySelectorAll('[data-consent-change]').forEach((btn) => {
+      btn.hidden = false;
+      btn.addEventListener('click', showConsentBanner);
+    });
+
+    // Count clicks on the donation links
+    document.addEventListener('click', (e) => {
+      const link = e.target.closest('a[href*="justgiving.com"], a[href*="gofundme.com"], a[href*="bank-transfer"]');
+      if (link) track('donate_click', { link_url: link.href });
+    });
+  }
+
   // Theme Toggle (Light / Dark Mode)
   const THEME_KEY = 'tcc-theme';
   const root = document.documentElement;
@@ -134,6 +196,7 @@
 
         if (response.ok && result.success) {
           form.reset();
+          track('generate_lead', { form_page: window.location.pathname });
           if (statusEl) {
             statusEl.textContent = 'Thank you! Your message has been sent to Treak Community Centre.';
             statusEl.classList.add('is-visible', 'form-status--success');
