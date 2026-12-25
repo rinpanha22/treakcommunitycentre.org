@@ -18,6 +18,12 @@
     tag.async = true;
     tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
     document.head.appendChild(tag);
+
+    const beacon = document.createElement('script');
+    beacon.type = 'module';
+    beacon.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+    beacon.setAttribute('data-cf-beacon', '{"token": "7ba4bd940c22487ba99f1d9aaad14759"}');
+    document.head.appendChild(beacon);
   }
 
   function track(name, details) {
@@ -30,7 +36,7 @@
     box.className = 'consent';
     box.setAttribute('role', 'region');
     box.setAttribute('aria-label', 'Cookie choice');
-    box.innerHTML = '<p>May we use Google Analytics cookies to see how our website is used? <a href="privacy.html">Privacy page</a></p>' +
+    box.innerHTML = '<p>May we count your visit with Google Analytics (uses cookies) and Cloudflare? <a href="privacy.html">Privacy page</a></p>' +
       '<div class="consent__buttons"><button type="button" class="btn btn--primary" data-choice="yes">Accept</button>' +
       '<button type="button" class="btn btn--outline" data-choice="no">No thanks</button></div>';
     box.addEventListener('click', (e) => {
@@ -59,9 +65,21 @@
 
     // Count clicks on the donation links
     document.addEventListener('click', (e) => {
-      const link = e.target.closest('a[href*="justgiving.com"], a[href*="gofundme.com"], a[href*="Bank%20transfer"], a[href*="bank-transfer"]');
+      const link = e.target.closest('a[href*="justgiving.com"], a[href*="gofundme.com"]');
       if (link) track('donate_click', { link_url: link.href });
     });
+  }
+
+  // Thank-you pages: send the event once, only straight after a successful form.
+  // The note is removed as it is read, so a reload or a direct visit sends nothing.
+  const thanksEvent = document.body.getAttribute('data-thanks-event');
+  if (thanksEvent) {
+    try {
+      if (sessionStorage.getItem('tcc-sent') === thanksEvent) {
+        sessionStorage.removeItem('tcc-sent');
+        track(thanksEvent, {});
+      }
+    } catch (e) {}
   }
 
   // Theme Toggle (Light / Dark Mode)
@@ -172,6 +190,27 @@
     const submitBtn = form.querySelector('button[type="submit"]');
     const defaultBtnText = submitBtn ? submitBtn.textContent : 'Send Message';
 
+    // Date fields marked data-from-today cannot be in the past
+    form.querySelectorAll('input[type="date"][data-from-today]').forEach((input) => {
+      const now = new Date();
+      input.min = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+    });
+
+    // Show or hide fields that depend on another answer
+    const dependents = form.querySelectorAll('[data-when]');
+    function syncFields() {
+      const data = new FormData(form);
+      dependents.forEach((group) => {
+        const value = data.get(group.getAttribute('data-when'));
+        const show = group.getAttribute('data-show');
+        group.hidden = show ? value !== show : value === group.getAttribute('data-hide');
+        group.querySelector('input, select').disabled = group.hidden;
+      });
+    }
+    form.addEventListener('change', syncFields);
+    form.addEventListener('reset', () => setTimeout(syncFields));
+    syncFields();
+
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
 
@@ -196,7 +235,17 @@
 
         if (response.ok && result.success) {
           form.reset();
-          track('generate_lead', { form_page: window.location.pathname });
+          const eventName = form.getAttribute('data-event');
+          const thanksPage = form.getAttribute('data-thanks');
+          if (thanksPage) {
+            // The thank-you page sends the event (only if analytics was accepted)
+            try {
+              if (analyticsOn) sessionStorage.setItem('tcc-sent', eventName);
+            } catch (e) {}
+            window.location.assign(thanksPage);
+            return;
+          }
+          track(eventName, { form_page: window.location.pathname });
           if (statusEl) {
             statusEl.textContent = 'Thank you! Your message has been sent to Treak Community Centre.';
             statusEl.classList.add('is-visible', 'form-status--success');
@@ -206,7 +255,7 @@
         }
       } catch (err) {
         if (statusEl) {
-          statusEl.textContent = 'Sorry, something went wrong sending your message. Please try again or email salin@concertcambodia.org directly.';
+          statusEl.textContent = 'Sorry, something went wrong sending your message. Please try again or email info@treakcommunitycentre.org. What you typed is still in the form.';
           statusEl.classList.add('is-visible', 'form-status--error');
         }
       } finally {
