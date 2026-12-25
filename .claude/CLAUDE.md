@@ -45,10 +45,8 @@ If the owner says "publish" while any of these is open, stop and ask first.
 - Unconfirmed text is already on the branch: `child-protection.html` and the
   community-project paragraph at the top of `programmes.html` (see `CHECK:`).
 - Open `[CONFIRM]` notes are hidden HTML comments (`grep -n "CONFIRM" *.html`):
-  "free" classes and the "~470 students" number. Do not add new text saying
-  classes are free until the owner confirms it. Before publishing, ask about
-  each one and remove every `[CONFIRM]` comment from the pages. The 470 number
-  and the "free English classes" line on `donate.html` were already live.
+  the "almost 100" nursery number (already live). Before publishing, ask about
+  it and remove every `[CONFIRM]` comment from the pages.
 - Never add the owner's website brief to the site or to git.
 
 ## Done (December 2026, steps 1–3)
@@ -63,8 +61,10 @@ If the owner says "publish" while any of these is open, stop and ask first.
 ## Next: steps 4–7 (waiting on the owner)
 4. **Correct content** once the owner confirms the facts. Search for `CHECK:`
    comments. Known issues:
-   - Student numbers (~470 weekly, ~100 nursery) and village figures.
-   - Teacher salary: $190 (English table) vs $200 (Nursery table) on donate.html.
+   - Nursery number ("almost 100") and village figures.
+   - Confirmed by the owner: around 300 students; classes are free (families
+     may choose to give $5 a month per child); teacher pay is $180 to $230 a
+     month; the $190 sponsorship "supports a teacher's salary".
    - join-our-team.html says donations cover "rent", but the site was bought in 2014.
    - Volunteer fees, $50 bike deposit, all sponsorship amounts.
    - Donation links: JustGiving (ian-walker-334) is hidden in an HTML comment
