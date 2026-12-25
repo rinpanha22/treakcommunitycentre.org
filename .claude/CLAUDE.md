@@ -44,6 +44,11 @@ If the owner says "publish" while any of these is open, stop and ask first.
   history of `main`.
 - Unconfirmed text is already on the branch: `child-protection.html` and the
   community-project paragraph at the top of `programmes.html` (see `CHECK:`).
+- Open `[CONFIRM]` notes are hidden HTML comments (`grep -n "CONFIRM" *.html`):
+  "free" classes and the "~470 students" number. Do not add new text saying
+  classes are free until the owner confirms it. Before publishing, ask about
+  each one and remove every `[CONFIRM]` comment from the pages. The 470 number
+  and the "free English classes" line on `donate.html` were already live.
 - Never add the owner's website brief to the site or to git.
 
 ## Done (December 2026, steps 1–3)
