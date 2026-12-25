@@ -4,6 +4,7 @@
 - Plain HTML/CSS/JS, no build step. 12 pages in the repo root, one stylesheet
   (`assets/css/styles.css`), one script (`assets/js/main.js`).
 - The header and footer are copied into all 12 pages: change them in every file.
+  `404.html` has them too; its local links must start with `/`.
 - Hosted on GitHub Pages (`CNAME` = treakcommunitycentre.org). Whatever is on
   `main` goes live (see the publishing rule below). This folder starts with a
   dot, so Pages does not publish it.
