@@ -190,6 +190,12 @@
     const submitBtn = form.querySelector('button[type="submit"]');
     const defaultBtnText = submitBtn ? submitBtn.textContent : 'Send Message';
 
+    // Date fields marked data-from-today cannot be in the past
+    form.querySelectorAll('input[type="date"][data-from-today]').forEach((input) => {
+      const now = new Date();
+      input.min = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+    });
+
     // Show or hide fields that depend on another answer
     const dependents = form.querySelectorAll('[data-when]');
     function syncFields() {
