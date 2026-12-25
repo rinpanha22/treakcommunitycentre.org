@@ -51,7 +51,8 @@ If the owner says "publish" while any of these is open, stop and ask first.
   owner confirms the rules and the contact person. If other work is published
   first, leave out both, plus every link to that page and to
   `join-our-team.html#apply`, and the matching privacy text.
-- `child-protection.html` holds unconfirmed rules (see `CHECK:`). The paragraph
+- `child-protection.html` is removed until the rules are confirmed (the draft is
+  in git history, commit before "Apply owner list"). The paragraph
   at the top of `programmes.html` depends on there being no school licence.
 - Left out until confirmed: number of children in the Children's Programme,
   reply time on the thank-you pages, annual report link, contact for concerns.
