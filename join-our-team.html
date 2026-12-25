@@ -178,57 +178,97 @@
       </div>
     </section>
 
-    <section class="section section--sand">
-      <div class="container grid-2">
-        <div class="callout-card callout-card--green">
-          <div>
-            <span class="eyebrow">Ready to Apply?</span>
-            <h2>Download the Volunteer Application Form</h2>
-            <p>
-              <!-- CHECK: Verify volunteer application email (sary@concertcambodia.org) and PDF application form -->
-              Please download, fill in, and email the application form to <a href="mailto:sary@concertcambodia.org">sary@concertcambodia.org</a>. We will get back to you via email as soon as possible to discuss further details.
-            </p>
-            <p>
-              <strong>Volunteering as a group (8+ persons)?</strong> Please <a href="contact.html">contact us directly</a> so we can discuss the details of your group visit.
-            </p>
-          </div>
-          <div class="hero__actions">
-            <a class="btn btn--primary" href="assets/docs/treak-volunteer-application-form.pdf" target="_blank" rel="noopener noreferrer">Download Application Form (PDF)</a>
-            <a class="btn btn--outline" href="contact.html">Contact Us</a>
-          </div>
+    <section class="section section--sand" id="apply">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Ready to Apply?</span>
+          <h2>Apply to Volunteer</h2>
+          <p class="lead">Fill in this short form. We will reply by email to discuss the details.</p>
         </div>
 
-        <div class="info-box">
-          <span class="eyebrow">Quick Inquiry</span>
-          <h3>Ask Our Volunteer Coordinator</h3>
-          <p>Questions about placement dates, group visits, or online volunteering? Send us a quick message.</p>
-          <form class="contact-form" action="https://api.web3forms.com/submit" method="POST" data-web3form>
+        <div class="info-box form-box">
+          <form class="contact-form" action="https://api.web3forms.com/submit" method="POST" data-web3form data-event="volunteer_submit">
             <input type="hidden" name="access_key" value="a4c42986-1447-4009-9e6b-3a0b6224759c">
-            <input type="hidden" name="subject" value="New Website Inquiry - Treak Community Centre">
+            <input type="hidden" name="subject" value="Volunteer application - Treak website">
             <input type="checkbox" name="botcheck" class="hidden" style="display: none;">
+
+            <fieldset class="form-choices">
+              <legend class="form-label">How would you like to volunteer?</legend>
+              <label class="form-check"><input type="radio" name="Volunteer type" value="In person" required><span>In person</span></label>
+              <label class="form-check"><input type="radio" name="Volunteer type" value="Online" required><span>Online</span></label>
+              <label class="form-check"><input type="radio" name="Volunteer type" value="Group visit" required><span>Group visit</span></label>
+            </fieldset>
 
             <div class="form-row">
               <div class="form-group">
-                <label class="form-label" for="vol-name">Your Name</label>
-                <input class="form-control" id="vol-name" type="text" name="name" placeholder="Jane Doe" required>
+                <label class="form-label" for="vol-name">Your name</label>
+                <input class="form-control" id="vol-name" type="text" name="name" autocomplete="name" required>
               </div>
               <div class="form-group">
-                <label class="form-label" for="vol-email">Email Address</label>
-                <input class="form-control" id="vol-email" type="email" name="email" placeholder="you@example.com" required>
+                <label class="form-label" for="vol-email">Email address</label>
+                <input class="form-control" id="vol-email" type="email" name="email" autocomplete="email" required>
               </div>
             </div>
 
             <div class="form-group">
-              <label class="form-label" for="vol-message">Placement Interests &amp; Dates</label>
-              <textarea class="form-control" id="vol-message" name="message" placeholder="Share your preferred dates, duration, or programme interests..." required></textarea>
+                <label class="form-label" for="vol-country">Country you live in</label>
+                <input class="form-control" id="vol-country" type="text" name="country" autocomplete="country-name" required>
+              </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="vol-dates">Preferred dates (optional)</label>
+                <input class="form-control" id="vol-dates" type="text" name="Preferred dates" placeholder="e.g. from early March">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="vol-length">Length of stay (optional)</label>
+                <input class="form-control" id="vol-length" type="text" name="Length of stay" placeholder="e.g. 4 weeks">
+              </div>
             </div>
+
+            <div class="form-group">
+              <label class="form-label" for="vol-interest">Main interest</label>
+              <select class="form-control" id="vol-interest" name="Interest" required>
+                <option value="" disabled selected>Choose one</option>
+                <option value="English classes">English classes</option>
+                <option value="Nursery (ages 4–7)">Nursery (ages 4–7)</option>
+                <option value="Library and reading">Library and reading</option>
+                <option value="Arts &amp; crafts, PSHE, science or maths">Arts &amp; crafts, PSHE, science or maths</option>
+                <option value="Construction work">Construction work</option>
+                <option value="Plastic bricks">Plastic bricks</option>
+                <option value="Administration, marketing, web design or photography">Administration, marketing, web design or photography</option>
+                <option value="Not sure yet">Not sure yet</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="vol-message">Message</label>
+              <textarea class="form-control" id="vol-message" name="message" placeholder="Tell us about your skills and interests. For a group visit, tell us how many people." required></textarea>
+            </div>
+
+            <label class="form-check">
+              <input type="checkbox" name="Age" value="18 or over, or applying with a parent or guardian" required>
+              <span>I am 18 or over, or I am applying with a parent or guardian.</span>
+            </label>
+
+            <label class="form-check">
+              <input type="checkbox" name="Child protection" value="Agrees to follow the child protection rules" required>
+              <span>I agree to follow the child protection rules.</span>
+            </label>
+
+            <label class="form-check">
+              <input type="checkbox" name="Contact consent" value="Agrees to be contacted" required>
+              <span>I agree to be contacted about my application. See our <a href="privacy.html">privacy page</a>.</span>
+            </label>
 
             <div class="form-status" role="status" aria-live="polite" data-form-status></div>
 
             <div>
-              <button class="btn btn--accent" type="submit">Send Volunteer Inquiry</button>
+              <button class="btn btn--accent" type="submit">Send application</button>
             </div>
           </form>
+          <!-- CHECK: Verify volunteer application email (sary@concertcambodia.org) and PDF application form -->
+          <p class="form-note">Prefer the longer form? You can <a href="assets/docs/treak-volunteer-application-form.pdf" target="_blank" rel="noopener noreferrer">download the application form (PDF)</a> and email it to <a href="mailto:sary@concertcambodia.org">sary@concertcambodia.org</a>.</p>
         </div>
       </div>
     </section>
@@ -296,7 +336,7 @@
     </div>
   </footer>
 
-  <script src="assets/js/main.js?v=20261228"></script>
+  <script src="assets/js/main.js?v=20261229"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "7ba4bd940c22487ba99f1d9aaad14759"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

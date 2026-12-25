@@ -109,7 +109,7 @@
             <!-- CHECK: Verify JustGiving, GoFundMe, and bank transfer PDF links are still active -->
             <!-- Hidden for now: <a class="btn btn--accent" href="https://www.justgiving.com/crowdfunding/ian-walker-334" target="_blank" rel="noopener noreferrer">Donate via JustGiving</a> -->
             <a class="btn btn--accent" href="https://www.gofundme.com/f/46rb5f-treak-village-community-school" target="_blank" rel="noopener noreferrer">Australian Supporters (GoFundMe)</a>
-            <a class="btn btn--outline" href="mailto:info@treakcommunitycentre.org?subject=Bank%20transfer%20details">Email Us for Bank Details</a>
+            <a class="btn btn--outline" href="#pledge">Make a Pledge</a>
           </div>
         </div>
 
@@ -203,6 +203,72 @@
         </div>
       </div>
     </section>
+
+    <section class="section section--sand" id="pledge">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Pledge Online</span>
+          <h2>Make a Pledge</h2>
+          <p class="lead">Tell us what you would like to give. A pledge is not a payment and you are not charged. We will reply by email about how to send your gift.</p>
+        </div>
+
+        <div class="info-box form-box">
+          <form class="contact-form" action="https://api.web3forms.com/submit" method="POST" data-web3form data-event="pledge_submit">
+            <input type="hidden" name="access_key" value="a4c42986-1447-4009-9e6b-3a0b6224759c">
+            <input type="hidden" name="subject" value="Pledge - Treak website">
+            <input type="checkbox" name="botcheck" class="hidden" style="display: none;">
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="pledge-name">Your name</label>
+                <input class="form-control" id="pledge-name" type="text" name="name" autocomplete="name" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="pledge-email">Email address</label>
+                <input class="form-control" id="pledge-email" type="email" name="email" autocomplete="email" required>
+              </div>
+            </div>
+
+            <fieldset class="form-choices">
+              <legend class="form-label">How often?</legend>
+              <label class="form-check"><input type="radio" name="Frequency" value="One-time" required><span>One-time</span></label>
+              <label class="form-check"><input type="radio" name="Frequency" value="Monthly" required><span>Monthly</span></label>
+            </fieldset>
+
+            <div class="form-group">
+              <label class="form-label" for="pledge-support">What would you like to support?</label>
+              <select class="form-control" id="pledge-support" name="Support" required>
+                <option value="" disabled selected>Choose one</option>
+                <option value="Where it is needed most">Where it is needed most</option>
+                <option value="English Programme">English Programme</option>
+                <option value="Nursery Class">Nursery Class</option>
+                <option value="Hygiene Programme">Hygiene Programme</option>
+                <option value="Community Support &amp; Family Aid">Community Support &amp; Family Aid</option>
+                <option value="Premises &amp; School Development">Premises &amp; School Development</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="pledge-amount">Amount in US$ (optional)</label>
+                <input class="form-control" id="pledge-amount" type="number" name="Amount in US dollars" min="1" step="any" inputmode="decimal">
+              </div>
+
+            <div class="form-group">
+              <label class="form-label" for="pledge-message">Message (optional)</label>
+              <textarea class="form-control" id="pledge-message" name="message"></textarea>
+            </div>
+
+            <p class="form-note">We use these details to reply to you. See our <a href="privacy.html">privacy page</a>.</p>
+
+            <div class="form-status" role="status" aria-live="polite" data-form-status></div>
+
+            <div>
+              <button class="btn btn--accent" type="submit">Send pledge</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
@@ -267,7 +333,7 @@
     </div>
   </footer>
 
-  <script src="assets/js/main.js?v=20261228"></script>
+  <script src="assets/js/main.js?v=20261229"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "7ba4bd940c22487ba99f1d9aaad14759"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

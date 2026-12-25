@@ -59,7 +59,7 @@
 
     // Count clicks on the donation links
     document.addEventListener('click', (e) => {
-      const link = e.target.closest('a[href*="justgiving.com"], a[href*="gofundme.com"], a[href*="Bank%20transfer"], a[href*="bank-transfer"]');
+      const link = e.target.closest('a[href*="justgiving.com"], a[href*="gofundme.com"]');
       if (link) track('donate_click', { link_url: link.href });
     });
   }
@@ -196,7 +196,8 @@
 
         if (response.ok && result.success) {
           form.reset();
-          track('generate_lead', { form_page: window.location.pathname });
+          // One event per form, named in its data-event attribute
+          track(form.getAttribute('data-event'), { form_page: window.location.pathname });
           if (statusEl) {
             statusEl.textContent = 'Thank you! Your message has been sent to Treak Community Centre.';
             statusEl.classList.add('is-visible', 'form-status--success');
@@ -206,7 +207,7 @@
         }
       } catch (err) {
         if (statusEl) {
-          statusEl.textContent = 'Sorry, something went wrong sending your message. Please try again or email salin@concertcambodia.org directly.';
+          statusEl.textContent = 'Sorry, something went wrong sending your message. Please try again or email info@treakcommunitycentre.org. What you typed is still in the form.';
           statusEl.classList.add('is-visible', 'form-status--error');
         }
       } finally {
