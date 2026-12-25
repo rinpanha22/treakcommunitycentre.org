@@ -35,6 +35,17 @@
 - After any layout change, test at 320/360/390/430/768/1280px: no sideways
   scrolling, menu opens full height, dark mode works from both buttons.
 
+## Before the next publish (Google Ad Grants work)
+- The working branch uses the owner's **TEST** Web3Forms key. Restore the
+  original `a4c42986-1447-4009-9e6b-3a0b6224759c` on all three forms, show the
+  owner the proof, and only then publish. Squash-merge, so the test key does
+  not enter the history of `main`.
+- The owner said to keep the current `join-our-team.html` and the volunteer PDF
+  live. Confirm with them before the new volunteer form goes on `main`. If it
+  stays off, fix the `join-our-team.html#apply` links on
+  `volunteer-opportunities.html` and the volunteer text on `privacy.html`.
+- ConCERT's Ministry of Interior registration number is still unconfirmed.
+
 ## Done (December 2026, steps 1–3)
 - Mobile menu fixed (blur moved to `.site-header::before`), header fits phones,
   dark-mode button moves into the menu under 480px.
