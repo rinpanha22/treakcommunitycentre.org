@@ -1034,7 +1034,8 @@ li + li {
   transition: border-color var(--transition), box-shadow var(--transition), background-color var(--transition);
 }
 
-.form-control:focus {
+.form-control:focus,
+.form-control:focus-within {
   outline: none;
   background-color: var(--color-surface);
   border-color: var(--color-primary);

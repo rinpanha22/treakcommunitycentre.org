@@ -42,11 +42,14 @@ If the owner says "publish" while any of these is open, stop and ask first.
   "TEST - " from the three `subject` fields, show the owner the lines that
   prove it, then publish. Squash-merge, so the test key does not enter the
   history of `main`.
-- Unconfirmed text is already on the branch: `child-protection.html` and the
-  community-project paragraph at the top of `programmes.html` (see `CHECK:`).
-- Open `[CONFIRM]` notes are hidden HTML comments (`grep -n "CONFIRM" *.html`):
-  the "almost 100" nursery number (already live). Before publishing, ask about
-  it and remove every `[CONFIRM]` comment from the pages.
+- **Do not publish `child-protection.html` or the new volunteer form** until the
+  owner confirms the rules and the contact person. If other work is published
+  first, leave out both, plus every link to that page and to
+  `join-our-team.html#apply`, and the matching privacy text.
+- `child-protection.html` holds unconfirmed rules (see `CHECK:`). The paragraph
+  at the top of `programmes.html` depends on there being no school licence.
+- Left out until confirmed: number of children in the Children's Programme,
+  reply time on the thank-you pages, annual report link, contact for concerns.
 - Never add the owner's website brief to the site or to git.
 
 ## Done (December 2026, steps 1–3)
@@ -61,8 +64,10 @@ If the owner says "publish" while any of these is open, stop and ask first.
 ## Next: steps 4–7 (waiting on the owner)
 4. **Correct content** once the owner confirms the facts. Search for `CHECK:`
    comments. Known issues:
-   - Nursery number ("almost 100") and village figures.
-   - Confirmed by the owner: around 300 students; classes are free (families
+   - Children's Programme number and village figures.
+   - Plastic bricks: the site says they help build homes (owner's text). The owner
+     will ask Michael; the toilets wording was removed for now.
+   - Confirmed by the owner: 215 students (December 2026); classes are free (families
      may choose to give $5 a month per child); teacher pay is $180 to $230 a
      month; the $190 sponsorship "supports a teacher's salary".
    - join-our-team.html says donations cover "rent", but the site was bought in 2014.
