@@ -36,6 +36,10 @@
   scrolling, menu opens full height, dark mode works from both buttons.
 
 ## Before the next publish (Google Ad Grants work)
+Part of this work is live (pledge form, thank-you page, events, "Who We Are").
+Still held: the new volunteer form, `child-protection.html`, their links, and the
+school-licence paragraph. Build each release from `main`, not by merging this
+branch, because of the test key.
 If the owner says "publish" while any of these is open, stop and ask first.
 - The working branch uses the owner's **TEST** Web3Forms key. Restore the
   original `a4c42986-1447-4009-9e6b-3a0b6224759c` on all three forms, remove
@@ -51,6 +55,11 @@ If the owner says "publish" while any of these is open, stop and ask first.
 - Left out until confirmed: number of children in the Children's Programme,
   reply time on the thank-you pages, annual report link, contact for concerns.
 - Never add the owner's website brief to the site or to git.
+
+## Where form messages go
+The original Web3Forms key is meant to send to info@treakcommunitycentre.org;
+a Gmail filter forwards a copy to salin@concertcambodia.org. Michael sends the
+PDF form directly to anyone who needs it.
 
 ## Done (December 2026, steps 1–3)
 - Mobile menu fixed (blur moved to `.site-header::before`), header fits phones,
