@@ -14,7 +14,7 @@
   `styles.css` or `main.js` changes, update that number on every page**, or
   browsers keep the old saved files and the page looks broken (this happened
   in December 2026: "Dark Light modemode" in the menu, unstyled initials).
-- Our Team, teacher cards: teachers come first, assistants after them.
+- Our Team, teacher cards: teachers come first, then assistants and local volunteers.
 - The owner wants explanations in simple English.
 
 ## Analytics and privacy
