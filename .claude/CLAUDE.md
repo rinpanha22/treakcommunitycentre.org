@@ -1,16 +1,16 @@
 # Treak Community Centre website — notes for Claude
 
 ## How the site works
-- Plain HTML/CSS/JS, no build step. 9 pages in the repo root, one stylesheet
+- Plain HTML/CSS/JS, no build step. 12 pages in the repo root, one stylesheet
   (`assets/css/styles.css`), one script (`assets/js/main.js`).
-- The header and footer are copied into all 9 pages: change them in every file.
+- The header and footer are copied into all 12 pages: change them in every file.
 - Hosted on GitHub Pages (`CNAME` = treakcommunitycentre.org). Whatever is on
   `main` goes live (see the publishing rule below). This folder starts with a
   dot, so Pages does not publish it.
 - Photos: every photo has a `.jpg` and a `.webp` of the **same picture**. When a
   photo changes, regenerate both (WebP quality ~75, JPG ~78, max ~1200px wide)
   and update its `alt` text to describe the new picture.
-- The CSS and JS links end in `?v=YYYYMMDD` on all 9 pages. **Whenever
+- The CSS and JS links end in `?v=YYYYMMDD` on all 12 pages. **Whenever
   `styles.css` or `main.js` changes, update that number on every page**, or
   browsers keep the old saved files and the page looks broken (this happened
   in December 2026: "Dark Light modemode" in the menu, unstyled initials).
@@ -18,8 +18,8 @@
 - The owner wants explanations in simple English.
 
 ## Analytics and privacy
-- Cloudflare Web Analytics is on every page. Google Analytics is set up in
-  `main.js` (`GA_ID`) and loads only after the visitor accepts.
+- Google Analytics (`GA_ID`) and Cloudflare Web Analytics are both loaded by
+  `main.js`, only after the visitor accepts.
 - `privacy.html` describes what the site collects: update it when that changes.
   It has the same header and footer as the other pages.
 
@@ -28,7 +28,7 @@
   owner says "publish". When they say "publish": open a pull request from the
   working branch into `main`, then merge it. Until then, only commit and push
   to the working branch.
-- **Keep Web3Forms working.** Forms on `contact.html` and `join-our-team.html`
+- **Keep Web3Forms working.** Forms on `contact.html`, `donate.html` and `join-our-team.html`
   post to `https://api.web3forms.com/submit` and are sent by `main.js`. Do not
   change the `access_key`, the `botcheck` field, the `data-web3form` attribute,
   or the submit handler's behaviour.
@@ -36,15 +36,15 @@
   scrolling, menu opens full height, dark mode works from both buttons.
 
 ## Before the next publish (Google Ad Grants work)
+If the owner says "publish" while any of these is open, stop and ask first.
 - The working branch uses the owner's **TEST** Web3Forms key. Restore the
-  original `a4c42986-1447-4009-9e6b-3a0b6224759c` on all three forms, show the
-  owner the proof, and only then publish. Squash-merge, so the test key does
-  not enter the history of `main`.
-- The owner said to keep the current `join-our-team.html` and the volunteer PDF
-  live. Confirm with them before the new volunteer form goes on `main`. If it
-  stays off, fix the `join-our-team.html#apply` links on
-  `volunteer-opportunities.html` and the volunteer text on `privacy.html`.
-- ConCERT's Ministry of Interior registration number is still unconfirmed.
+  original `a4c42986-1447-4009-9e6b-3a0b6224759c` on all three forms, remove
+  "TEST - " from the three `subject` fields, show the owner the lines that
+  prove it, then publish. Squash-merge, so the test key does not enter the
+  history of `main`.
+- Unconfirmed text is already on the branch: `child-protection.html` and the
+  community-project paragraph at the top of `programmes.html` (see `CHECK:`).
+- Never add the owner's website brief to the site or to git.
 
 ## Done (December 2026, steps 1–3)
 - Mobile menu fixed (blur moved to `.site-header::before`), header fits phones,

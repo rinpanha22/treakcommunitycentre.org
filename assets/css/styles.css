@@ -1462,3 +1462,5 @@ textarea.form-control {
 .form-check input { flex: none; width: 1.2rem; height: 1.2rem; margin-top: 0.15rem; accent-color: var(--color-primary); }
 .form-note { font-size: 0.92rem; margin: 1rem 0 0; }
 .contact-form .form-note { margin: 0; }
+.form-group[hidden] { display: none; }
+.footer-bottom a { color: inherit; }

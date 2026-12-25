@@ -36,4 +36,8 @@
     <loc>https://treakcommunitycentre.org/privacy.html</loc>
     <priority>0.3</priority>
   </url>
+  <url>
+    <loc>https://treakcommunitycentre.org/child-protection.html</loc>
+    <priority>0.5</priority>
+  </url>
 </urlset>
