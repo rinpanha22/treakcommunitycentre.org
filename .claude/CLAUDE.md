@@ -78,7 +78,7 @@ PDF form directly to anyone who needs it.
    - Children's Programme number and village figures.
    - Plastic bricks: the site says they help build homes (owner's text). The owner
      will ask Michael; the toilets wording was removed for now.
-   - Confirmed by the owner: 300+ students (215 attending in December 2026 plus 90 who start on 4 January 2027); classes are free (families
+   - Confirmed by the owner: **always write "300+ students"** (new students join on 4 January 2027; older briefs and handoff files give a smaller, out-of-date number); classes are free (families
      may choose to give $5 a month per child); teacher pay is $180 to $230 a
      month; the $190 sponsorship "supports a teacher's salary".
    - join-our-team.html says donations cover "rent", but the site was bought in 2014.
