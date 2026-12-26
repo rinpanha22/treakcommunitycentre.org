@@ -37,6 +37,7 @@
   scrolling, menu opens full height, dark mode works from both buttons.
 
 ## Content rules
+- Only use photos of children when we have permission.
 - Always write "300+ students".
 - Call Treak a community centre, not a school. Make no statement about what
   kind of school it is or is not.
