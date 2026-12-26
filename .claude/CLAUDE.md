@@ -36,18 +36,20 @@
 - After any layout change, test at 320/360/390/430/768/1280px: no sideways
   scrolling, menu opens full height, dark mode works from both buttons.
 
-## Before the next publish (Google Ad Grants work)
-The working branch holds the new volunteer form (approved by Michael, 26 Dec
-2026) with the original Web3Forms key on all three forms.
-- **Squash-merge** this release: the branch history contains a TEST Web3Forms
-  key that must not enter the history of `main`.
-- Ask before publishing: the "not a government or private school" paragraph at
-  the top of `programmes.html` still waits for the school licence answer.
+## Google Ad Grants work (published December 2026)
+The volunteer form (approved by Michael), pledge form, thank-you pages and
+"Who We Are" text are live, with the original Web3Forms key.
 - `child-protection.html` is not on the site until the rules and contact person
   are confirmed (draft in git history, commit before "Apply owner list"). The
   volunteer form's checkbox mentions those rules.
+- School licence: owner is not sure. Never say "not a government or private
+  school" on the site.
+- Do not publish a ConCERT registration number; the Ministry of Interior letter
+  number in the footer stays.
 - Left out until confirmed: number of children in the Children's Programme,
   reply time on the thank-you pages, annual report link, contact for concerns.
+- `claude/brave-noether-8pk4tn` still holds a TEST Web3Forms key: never merge it
+  into `main`.
 - Never add the owner's website brief to the site or to git.
 
 ## Where form messages go
