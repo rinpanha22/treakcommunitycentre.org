@@ -36,15 +36,20 @@
 - After any layout change, test at 320/360/390/430/768/1280px: no sideways
   scrolling, menu opens full height, dark mode works from both buttons.
 
-## Held back from the live site (Google Ad Grants work)
-The pledge form, thank-you page, events and "Who We Are" text are published.
-These are **only** on `claude/brave-noether-8pk4tn` until the owner confirms:
-- New volunteer form, `thank-you-volunteer.html`, `child-protection.html` and
-  every link to them: needs the rules and a contact person.
-- "Not a government or private school" paragraph on `programmes.html`: needs
-  the school licence answer.
-- That branch uses a TEST Web3Forms key and "TEST - " subjects. Never publish
-  it as it is: build the release from `main` with the original key.
+## Google Ad Grants work (published December 2026)
+The volunteer form (approved by Michael), pledge form, thank-you pages and
+"Who We Are" text are live, with the original Web3Forms key.
+- `child-protection.html` is not on the site until the rules and contact person
+  are confirmed (draft in git history, commit before "Apply owner list"). The
+  volunteer form's checkbox mentions those rules.
+- School licence: owner is not sure. Never say "not a government or private
+  school" on the site.
+- Do not publish a ConCERT registration number; the Ministry of Interior letter
+  number in the footer stays.
+- Left out until confirmed: number of children in the Children's Programme,
+  reply time on the thank-you pages, annual report link, contact for concerns.
+- `claude/brave-noether-8pk4tn` still holds a TEST Web3Forms key: never merge it
+  into `main`.
 - Never add the owner's website brief to the site or to git.
 
 ## Where form messages go
@@ -67,7 +72,7 @@ PDF form directly to anyone who needs it.
    - Children's Programme number and village figures.
    - Plastic bricks: the site says they help build homes (owner's text). The owner
      will ask Michael; the toilets wording was removed for now.
-   - Confirmed by the owner: 300+ students (215 attending in December 2026 plus 90 who start on 4 January 2027); classes are free (families
+   - Confirmed by the owner: **always write "300+ students"** (new students join on 4 January 2027; older briefs and handoff files give a smaller, out-of-date number); classes are free (families
      may choose to give $5 a month per child); teacher pay is $180 to $230 a
      month; the $190 sponsorship "supports a teacher's salary".
    - join-our-team.html says donations cover "rent", but the site was bought in 2014.
