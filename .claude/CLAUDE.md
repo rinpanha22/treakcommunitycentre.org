@@ -39,17 +39,17 @@
 ## Google Ad Grants work (published December 2026)
 The volunteer form (approved by Michael), pledge form, thank-you pages and
 "Who We Are" text are live, with the original Web3Forms key.
-- `child-protection.html` is not on the site until the rules and contact person
-  are confirmed (draft in git history, commit before "Apply owner list"). The
-  volunteer form's checkbox mentions those rules.
+- The child protection page is not on the site. Its draft is in
+  `.claude/drafts/child-protection.html` (not published or linked). Publish it
+  only after the rules and contact person are confirmed: move it to the root
+  and bring its header, footer and `?v=` numbers up to date. The volunteer
+  form's checkbox mentions those rules.
 - School licence: owner is not sure. Never say "not a government or private
   school" on the site.
 - Do not publish a ConCERT registration number; the Ministry of Interior letter
   number in the footer stays.
 - Left out until confirmed: number of children in the Children's Programme,
   reply time on the thank-you pages, annual report link, contact for concerns.
-- `claude/brave-noether-8pk4tn` still holds a TEST Web3Forms key: never merge it
-  into `main`.
 - Never add the owner's website brief to the site or to git.
 
 ## Where form messages go
