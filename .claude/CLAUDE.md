@@ -37,23 +37,15 @@
   scrolling, menu opens full height, dark mode works from both buttons.
 
 ## Before the next publish (Google Ad Grants work)
-Part of this work is live (pledge form, thank-you page, events, "Who We Are").
-Still held: the new volunteer form, `child-protection.html`, their links, and the
-school-licence paragraph. Build each release from `main`, not by merging this
-branch, because of the test key.
-If the owner says "publish" while any of these is open, stop and ask first.
-- The working branch uses the owner's **TEST** Web3Forms key. Restore the
-  original `a4c42986-1447-4009-9e6b-3a0b6224759c` on all three forms, remove
-  "TEST - " from the three `subject` fields, show the owner the lines that
-  prove it, then publish. Squash-merge, so the test key does not enter the
-  history of `main`.
-- **Do not publish `child-protection.html` or the new volunteer form** until the
-  owner confirms the rules and the contact person. If other work is published
-  first, leave out both, plus every link to that page and to
-  `join-our-team.html#apply`, and the matching privacy text.
-- `child-protection.html` is removed until the rules are confirmed (the draft is
-  in git history, commit before "Apply owner list"). The paragraph
-  at the top of `programmes.html` depends on there being no school licence.
+The working branch holds the new volunteer form (approved by Michael, 26 Dec
+2026) with the original Web3Forms key on all three forms.
+- **Squash-merge** this release: the branch history contains a TEST Web3Forms
+  key that must not enter the history of `main`.
+- Ask before publishing: the "not a government or private school" paragraph at
+  the top of `programmes.html` still waits for the school licence answer.
+- `child-protection.html` is not on the site until the rules and contact person
+  are confirmed (draft in git history, commit before "Apply owner list"). The
+  volunteer form's checkbox mentions those rules.
 - Left out until confirmed: number of children in the Children's Programme,
   reply time on the thank-you pages, annual report link, contact for concerns.
 - Never add the owner's website brief to the site or to git.
