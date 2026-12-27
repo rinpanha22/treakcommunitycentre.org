@@ -40,6 +40,9 @@
 ## Content rules
 - Only use photos of children when we have permission.
 - Always write "300+ students".
+- Do not mention a family contribution or class fee (such as "US$5 a month
+  per child") anywhere on the site. The owner had it removed; do not restore it
+  from old versions.
 - Call Treak a community centre, not a school. Make no statement about what
   kind of school it is or is not.
 - Footer: keep the Ministry of Interior letter number. Add no other
