@@ -55,4 +55,7 @@
   (not published or linked). Publish it only when the owner confirms its rules
   and contact: move it to the root and bring its header, footer and `?v=`
   numbers up to date.
+- **Do not publish yet:** the volunteer form now names the Code of Conduct.
+  Wait until `child-protection.html` has the final text (not yet received) and
+  is linked from the footer, Join Our Team, Contact and that checkbox.
 - Never add the owner's website brief to the site or to git.
