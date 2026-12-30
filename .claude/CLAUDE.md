@@ -29,9 +29,25 @@
   owner says "publish". When they say "publish": open a pull request from the
   working branch into `main`, then merge it. Until then, only commit and push
   to the working branch.
+<<<<<<< HEAD
 - **Keep Web3Forms working.** Forms on `contact.html`, `donate.html`, `join-our-team.html` and
   `group-visits.html` post to
   `https://api.web3forms.com/submit` and are sent by `main.js`. Do not
+=======
+- **Before every publish**, even after the owner says "publish", ask: "Has
+  Michael approved this?" Wait for the answer before merging.
+- **End every reply** with one block titled "SUMMARY FOR PANHA" that the owner
+  can copy once, in plain text and simple English. Leave out test details
+  unless something failed. Include:
+  1. What the owner asked for
+  2. What you changed: page, and the exact new text
+  3. What is live now
+  4. What is not published, and on which branch
+  5. Problems or questions, with your recommendation
+  6. The pull request link for undoing it, if you published
+- **Keep Web3Forms working.** Forms on `contact.html`, `donate.html` and `join-our-team.html`
+  post to `https://api.web3forms.com/submit` and are sent by `main.js`. Do not
+>>>>>>> claude/amazing-feynman-jnp2bm
   change the `access_key`, the `botcheck` field, the `data-web3form` attribute,
   or the submit handler's behaviour.
 - After any layout change, test at 320/360/390/430/768/1280px: no sideways
