@@ -44,6 +44,16 @@
   post to `https://api.web3forms.com/submit` and are sent by `main.js`. Do not
   change the `access_key`, the `botcheck` field, the `data-web3form` attribute,
   or the submit handler's behaviour.
+- **Previews:** when the owner asks for previews, always make a PDF to download.
+  - First page: the SUMMARY FOR PANHA for that job, as real text.
+  - Then screenshots of each full page, desktop and phone, with the page name
+    and "desktop" or "phone" above each one.
+  - Split long pages over several PDF pages, so the words are big enough to read.
+  - Before each screenshot, wait until all photos have loaded, including those
+    that load only on scrolling.
+  - Open the PDF and check it before sending: all photos show, the text is
+    readable, nothing is cut off.
+  - Never save the PDF or the screenshots in the repository. It is public.
 - After any layout change, test at 320/360/390/430/768/1280px: no sideways
   scrolling, menu opens full height, dark mode works from both buttons.
 
